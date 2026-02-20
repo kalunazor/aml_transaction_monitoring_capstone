@@ -11,36 +11,22 @@ One row = one transaction initiated by a sender account to a receiver account at
 ### Data Dictionary
 | Raw column name | Clean column name | Meaning | Example value | Data type we want | Cleaning needed? | Use in model? |
 |---|---|---|---|---|---|---|
-### transaction_id
 | transaction_id | transaction_id | Unique ID for each transaction | e.g. TXN0001 | STRING | Check uniqueness, no cleaning expected | Yes |
-### sender_account_id
 | sender_account_id | sender_account_id | Account ID of the transaction initiator (sender) | e.g. ACC123 | STRING | Ensure no nulls; may later become dim_account | Yes |
-### receiver_account_id
 | receiver_account_id | receiver_account_id | Account ID receiving the transaction (receiver) | e.g. ACC987 | STRING | Ensure no nulls; useful for mule/shared receiver analysis later | Yes |
-### transaction_amount
 | transaction _amount | transaction_amount | Monetary value of the transaction | e.g. 250.00 | NUMERIC | Remove space in column name; cast to numeric; check for negative or null values | Yes |
-### transaction_type
 | transaction _type | transaction_type | Category of the transaction (e.g., transfer, withdrawal) | e.g. Transfer | STRING | Remove space in column name; standardise casing and spelling of values | Yes (will become dimension) |
-### timestamp
 | timestamp | timestamp | Date and time the transaction occurred | e.g. 17/01/2025 10:14 | TIMESTAMP | Parse UK date format correctly; convert from string to timestamp; check for nulls | Yes |
-### transaction_status
 | transaction_status | transaction_status | Outcome of the transaction (e.g., Success, Failed) | e.g. Success | STRING | Standardise casing; trim whitespace; check for unexpected values | Yes (will become dimension) |
-### fraud_flag
 | fraud_flag | fraud_flag | Label indicating whether the transaction was fraudulent | e.g. True | BOOLEAN | Convert from string to boolean; standardise values; check for nulls | Yes (evaluation only, not used for feature creation) |
-### pin_code
 | pin_code | pin_code | Sensitive authentication data (PIN) | e.g. 1234 | STRING | Do not store in analytics model; exclude from staging/warehouse tables | No (excluded for security and ethics) |
-### device_used
 | device_used | device_used | Device/channel used to make the transaction | e.g. Mobile | STRING | Standardise values (case/spelling); trim whitespace; check for nulls | Yes (will become dim_device) |
-### geo_lattitude
 | geo_lattitude | geo_latitude | Latitude coordinate of transaction location | e.g. 51.5074 | FLOAT | Fix spelling in column name; cast to numeric; validate range (-90 to 90) | Yes (location analysis) |
-### geo_longitude
 | geo_longitude | geo_longitude | Longitude coordinate of transaction location | e.g. -0.1278 | FLOAT | Cast to numeric; validate range (-180 to 180); check for nulls | Yes (location analysis) |
-### network_slice_id
 | network_slice_id | network_slice_id | Identifier of the network segment/environment used for the transaction | e.g. NS1 or 1 | STRING | Standardise formatting; check for nulls or unexpected values | Yes (will become dim_network_slice) |
-### latency_ms
 | latency_ms | latency_ms | Network latency during the transaction (milliseconds) | e.g. 120 | INT | Cast to integer; check for nulls; validate non-negative values | Yes (optional anomaly context) |
-### slice_bandwidth_mbps
 | slice_bandwidth_mbps | slice_bandwidth_mbps | Network slice bandwidth capacity (Mbps) | e.g. 50 | INT | Cast to integer; check for nulls; validate non-negative values; investigate zeros | Yes (optional anomaly context) |
+
 ## Dimension Candidates (what becomes dimension tables)
 Based on the column audit, these fields are good variables for dimension tables:
 
